@@ -1,0 +1,46 @@
+// android/app/build.gradle
+// Hackathon 7.0 - Face Recognition Module Dependencies
+
+android {
+    compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 26          // Android 8.0+ as per requirements
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // Keep TFLite model files from being compressed
+    aaptOptions {
+        noCompress "tflite"
+        noCompress "lite"
+    }
+}
+
+dependencies {
+    // ── TensorFlow Lite (Face Embeddings) ──────────────────────
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
+    implementation 'org.tensorflow:tensorflow-lite-gpu:2.14.0'   // Optional GPU acceleration
+
+    // ── ML Kit Face Detection (Offline Liveness) ───────────────
+    implementation 'com.google.mlkit:face-detection:16.1.5'
+
+    // ── AWS Sync Networking ────────────────────────────────────
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // ── React Native ───────────────────────────────────────────
+    implementation "com.facebook.react:react-native:+"
+
+    // ── AndroidX ──────────────────────────────────────────────
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core-ktx:1.12.0'
+}
